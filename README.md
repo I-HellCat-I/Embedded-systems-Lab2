@@ -16,6 +16,30 @@
 *   звуковой индикацией окончания отсчёта при помощи буззера (мелодия);
 *   реализацией конечного автомата состояний для управления интерфейсом.
 
+```mermaid
+stateDiagram-v2
+    direction LR
+
+    state "РЕДАКТИРОВАНИЕ (SET TIME)" as SetTime
+    state "ЗАПУСК\n(START)" as Start
+    state "ОБРАТНЫЙ ОТСЧЕТ (TIME COUNT)" as TimeCount
+    state "СИГНАЛ\n(ALARM)" as Alarm
+
+    %% Стилизация узлов (скругленные)
+    classDef stateNode fill:#fff,stroke:#000,stroke-width:2px,rx:20,ry:20;
+    class SetTime,TimeCount,Alarm,Start stateNode;
+
+    SetTime --> Start: Нажата кнопка '<'
+    Start --> TimeCount: Инициализация
+    
+    TimeCount --> TimeCount: Каждую секунду (Tick)
+    
+    TimeCount --> Alarm: Время = 00 00 00
+    TimeCount --> SetTime: Нажата кнопка '<' (Пауза/Стоп)
+    
+    Alarm --> SetTime: Нажата любая кнопка (Сброс)
+```
+
 ### 2. Аппаратная часть
 
 В проекте используются следующие аппаратные компоненты стенда SDK-1.1M:
