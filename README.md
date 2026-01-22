@@ -21,9 +21,9 @@ stateDiagram-v2
     direction LR
 
     state "РЕДАКТИРОВАНИЕ (SET TIME)" as SetTime
-    state "ЗАПУСК\n(START)" as Start
+    state "ЗАПУСК (START)" as Start
     state "ОБРАТНЫЙ ОТСЧЕТ (TIME COUNT)" as TimeCount
-    state "СИГНАЛ\n(ALARM)" as Alarm
+    state "СИГНАЛ (ALARM)" as Alarm
 
     %% Стилизация узлов (скругленные)
     classDef stateNode fill:#fff,stroke:#000,stroke-width:2px,rx:20,ry:20;
